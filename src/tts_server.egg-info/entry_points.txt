@@ -1,0 +1,2 @@
+[console_scripts]
+tts-server = tts_server.main:main
