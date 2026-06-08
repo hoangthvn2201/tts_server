@@ -1,0 +1,21 @@
+# GPU / max-quality runtime for the TTS server.
+#
+# Installs the server plus the Vieneu GPU extra (PyTorch v3 Turbo backend at
+# 48 kHz). Use a CUDA build of torch on the target machine.
+#
+# 1) Install a CUDA torch first (pick the index matching the box's CUDA, e.g. cu124):
+#      pip install torch torchaudio --index-url https://download.pytorch.org/whl/cu124
+# 2) Then install the rest:
+#      pip install -r requirements-gpu.txt
+#
+# VieNeu-TTS v3 Turbo requires CUDA >= 12.8-capable drivers for NVIDIA GPUs.
+
+# Server runtime
+fastapi>=0.111
+uvicorn[standard]>=0.30
+pydantic>=2.7
+pydub>=0.25
+
+# Vieneu with GPU extra (pulls torch, torchaudio, transformers, librosa,
+# neucodec, lmdeploy, triton, llama-cpp-python). v3 Turbo runs on PyTorch.
+vieneu[gpu]

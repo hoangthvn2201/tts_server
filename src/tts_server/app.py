@@ -14,7 +14,7 @@ logger = logging.getLogger(__name__)
 
 def _build_provider(settings: Settings) -> object:
     if settings.provider == "vieneu":
-        return VieneuProvider()
+        return VieneuProvider(settings)
     raise ValueError(f"Unknown TTS provider: '{settings.provider}'")
 
 
