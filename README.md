@@ -102,7 +102,7 @@ tts-server
 python -m tts_server.main
 
 # Option 3 — uvicorn directly (useful for custom reload/workers flags)
-uvicorn tts_server.app:create_app --factory --host 127.0.0.1 --port 8001 --reload
+uvicorn src.tts_server.app:create_app --factory --host 127.0.0.1 --port 8001 --reload
 ```
 
 > **Without installing:** if you want to skip `pip install -e .`, prefix any command with `PYTHONPATH=src`:
